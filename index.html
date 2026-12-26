@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bay Area Weekend Planner — From Santa Clara, CA</title>
-  <meta name="description" content="137 curated Bay Area hiking trails, city walks, date spots, shopping, 2-player escape rooms, movies, concerts, museums, and weekend getaways with drive times from Santa Clara." />
+  <meta name="description" content="143 curated Bay Area hiking trails, city walks, date spots, shopping, 2-player escape rooms, movies, concerts, museums, and weekend getaways with drive times from Santa Clara." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -106,27 +106,24 @@
     .alert-box   { background: color-mix(in srgb, var(--warning) 11%, transparent); border-color: color-mix(in srgb, var(--warning) 36%, transparent); }
     .tip-box     { background: color-mix(in srgb, var(--primary) 9%, transparent); border-color: color-mix(in srgb, var(--primary) 28%, transparent); }
     .res-box-req { background: color-mix(in srgb, var(--error) 9%, transparent); border-color: color-mix(in srgb, var(--error) 34%, transparent); }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div id="app" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 min-w-0">
 
     <!-- Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border tip-box text-[var(--primary)]">From: Santa Clara, CA</span>
-            <span class="text-xs text-[var(--muted-foreground)]">Weekend morning drive times · 137 curated spots</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Weekend morning drive times · 143 curated spots</span>
           </div>
           <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
             Bay Area Anti-Boredom Weekend Planner
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-            58 hiking trails (with AllTrails stats &amp; reservation rules), 16 city walks &amp; date spots, weekend getaways, Broadway SJ, SF Ballet &amp; Symphony, Pop/K-Pop tours, museums &amp; crafts, plus shopping, 2-player-tagged escape rooms, cinemas &amp; games—with food near every stop.
+            58 hiking trails (AllTrails stats &amp; reservation rules), 16 city walks &amp; date spots, 18 day &amp; weekend getaways (up to Yosemite, Tahoe &amp; Big Sur), 27 shopping/movies/2-player games, shows, and museums—with food near every stop.
           </p>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
@@ -145,91 +142,99 @@
         </div>
       </div>
 
-      <!-- Seasonal Now Banner -->
-      <div class="rounded-lg border tip-box px-3 py-2 text-xs text-[var(--foreground)]">
-        <span class="font-semibold text-[var(--primary)]">Season Watch (Late Dec – Jan): </span>
-        East Bay &amp; South Bay hills are turning lush green after winter rain (use the <strong>Rain-Safe</strong> filter right after storms to dodge sticky clay mud). Elephant seals are peaking at Año Nuevo, waterfalls are waking up at Uvas Canyon / Castle Rock / Cataract Falls, and wild poppy season starts late March.
-      </div>
+      <!-- Compact Collapsible Seasonal Tip -->
+      <details class="rounded-lg border tip-box px-3 py-2 text-xs text-[var(--foreground)]">
+        <summary class="cursor-pointer font-semibold text-[var(--primary)] select-none">
+          Season Watch (Late Dec – Jan): Green hills, Año Nuevo elephant seals &amp; waterfalls — tap for tips
+        </summary>
+        <p class="mt-1.5 text-[var(--muted-foreground)] leading-relaxed">
+          East Bay &amp; South Bay hills are turning lush green after winter rain (use the <strong>Rain-Safe</strong> filter right after storms to dodge sticky clay mud). Elephant seals are peaking at Año Nuevo, waterfalls are waking up at Uvas Canyon / Castle Rock / Cataract Falls, and wild poppy season starts late March.
+        </p>
+      </details>
 
-      <!-- Global Max Drive Time & Transit Bar -->
-      <div class="pt-2.5 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Drive Time from Santa Clara:</span>
-        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar">
-          <button data-drive="all" class="drive-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer shrink-0">
+      <!-- Global Drive Time & Transit Bar (wraps cleanly, zero clipped options) -->
+      <div class="pt-2.5 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center gap-2">
+        <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Drive Time:</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-drive="all" class="drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border transition cursor-pointer">
             All Distances
           </button>
-          <button data-drive="25" class="drive-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer shrink-0">
+          <button data-drive="25" class="drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border transition cursor-pointer">
             ≤ 25 min
           </button>
-          <button data-drive="45" class="drive-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer shrink-0">
+          <button data-drive="45" class="drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border transition cursor-pointer">
             ≤ 45 min
           </button>
-          <button data-drive="60" class="drive-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer shrink-0">
+          <button data-drive="60" class="drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border transition cursor-pointer">
             ≤ 1 hr
           </button>
-          <button data-drive="90" class="drive-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer shrink-0">
-            ≤ 1.5 hrs
+          <button data-drive="120" class="drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border transition cursor-pointer">
+            ≤ 2 hrs
           </button>
-          <button data-drive="transit" class="drive-btn text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer shrink-0">
-            Easy Transit / No Car Needed
+          <button data-drive="roadtrip" class="drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border transition cursor-pointer">
+            Road Trips (1.5+ hrs)
+          </button>
+          <button data-drive="transit" class="drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border transition cursor-pointer">
+            Easy Transit
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Section Tabs -->
-    <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-1 border-b border-[var(--border)]" role="tablist">
-      <button data-tab="hikes" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 transition cursor-pointer">
-        Hiking Trails <span id="cnt-hikes" class="ml-1 text-xs opacity-80 tabular-nums"></span>
+    <!-- Sticky Main Section Tabs (wraps cleanly so all 7 categories are always visible) -->
+    <nav id="main-tabs" class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur -mx-3 sm:-mx-6 px-3 sm:px-6 py-2 border-b border-[var(--border)] flex flex-wrap items-center gap-1.5" role="tablist">
+      <button data-tab="hikes" class="tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer">
+        Hiking Trails <span id="cnt-hikes" class="ml-0.5 text-xs opacity-80 tabular-nums"></span>
       </button>
-      <button data-tab="dates" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 transition cursor-pointer">
-        City Walks &amp; Date Spots <span id="cnt-dates" class="ml-1 text-xs opacity-80 tabular-nums"></span>
+      <button data-tab="dates" class="tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer">
+        City Walks &amp; Dates <span id="cnt-dates" class="ml-0.5 text-xs opacity-80 tabular-nums"></span>
       </button>
-      <button data-tab="fun" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 transition cursor-pointer">
-        Shopping, Movies &amp; Games <span id="cnt-fun" class="ml-1 text-xs opacity-80 tabular-nums"></span>
+      <button data-tab="fun" class="tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer">
+        Shopping &amp; Games <span id="cnt-fun" class="ml-0.5 text-xs opacity-80 tabular-nums"></span>
       </button>
-      <button data-tab="getaways" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 transition cursor-pointer">
-        Day &amp; Weekend Getaways <span id="cnt-getaways" class="ml-1 text-xs opacity-80 tabular-nums"></span>
+      <button data-tab="getaways" class="tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer">
+        Weekend Getaways <span id="cnt-getaways" class="ml-0.5 text-xs opacity-80 tabular-nums"></span>
       </button>
-      <button data-tab="shows" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 transition cursor-pointer">
-        Shows, Ballet, Symphony &amp; Music <span id="cnt-shows" class="ml-1 text-xs opacity-80 tabular-nums"></span>
+      <button data-tab="shows" class="tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer">
+        Shows &amp; Music <span id="cnt-shows" class="ml-0.5 text-xs opacity-80 tabular-nums"></span>
       </button>
-      <button data-tab="culture" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 transition cursor-pointer">
-        Museums, Crafts &amp; Local Gems <span id="cnt-culture" class="ml-1 text-xs opacity-80 tabular-nums"></span>
+      <button data-tab="culture" class="tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer">
+        Museums &amp; Gems <span id="cnt-culture" class="ml-0.5 text-xs opacity-80 tabular-nums"></span>
       </button>
-      <button data-tab="plan" class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 transition cursor-pointer">
-        My Saved Plan <span id="cnt-plan" class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] tabular-nums">0</span>
+      <button data-tab="plan" class="tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer">
+        My Saved Plan <span id="cnt-plan" class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--card-border)] tabular-nums">0</span>
       </button>
     </nav>
 
     <!-- SHARED FILTER & SEARCH BAR -->
-    <section id="controls-panel" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
-      <div class="flex flex-col sm:flex-row gap-2.5">
+    <section id="controls-panel" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
+      <div class="flex flex-wrap sm:flex-nowrap gap-2">
         <input
           id="search-input"
           type="text"
-          placeholder="Search trails, city walks, date spots, shopping, 2-player escape rooms, movies, Broadway, food..."
-          class="flex-1 min-w-0 text-xs sm:text-sm px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+          placeholder="Search trails, getaways, date spots, shopping, 2-player escape rooms, movies, Broadway, food..."
+          class="flex-1 min-w-[200px] text-xs sm:text-sm px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
         />
-        <button id="btn-mobile-filters" class="sm:hidden text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
-          Filters &amp; Sort
+        <button id="btn-toggle-filters" class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-[var(--foreground)] transition cursor-pointer shrink-0">
+          Filters &amp; Sort <span id="active-filter-badge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] tabular-nums">0</span>
         </button>
         <button id="btn-reset" class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer shrink-0">
           Reset
         </button>
       </div>
 
-      <!-- Sub-category Chips -->
-      <div id="subcat-chips" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-0.5"></div>
+      <!-- Sub-category Chips (wraps cleanly so every chip is visible & clickable) -->
+      <div id="subcat-chips" class="flex flex-wrap items-center gap-1.5"></div>
 
-      <!-- Contextual Extra Filters -->
-      <div id="extra-filters" class="hidden sm:grid grid-cols-1 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--card-border)]"></div>
+      <!-- Collapsible Extra Filters (collapsed by default so cards appear right away) -->
+      <div id="extra-filters" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 pt-2.5 border-t border-[var(--card-border)]"></div>
     </section>
 
     <!-- MAIN CONTENT GRID -->
     <section id="view-browse" class="space-y-3">
+      <div id="active-filters-bar" class="hidden flex flex-wrap items-center gap-1.5 px-1"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
-        <span id="results-count">Showing items</span>
+        <span id="results-count" class="font-medium text-[var(--foreground)]">Showing items</span>
         <span>Drive times estimated from Santa Clara, CA (light weekend traffic) · Click any card for full guide &amp; food</span>
       </div>
       <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -385,6 +390,8 @@
 
   <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-4 right-4 z-50 bg-[var(--card)] border border-[var(--primary)] text-[var(--foreground)] text-xs font-medium px-3.5 py-2.5 rounded-lg shadow-lg"></div>
+  <!-- Back to Top -->
+  <button id="btn-top" title="Back to top" class="hidden fixed bottom-4 left-4 z-40 bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] text-xs font-medium px-3 py-2 rounded-full shadow-md cursor-pointer transition">↑ Top</button>
 
   <script>
     const HOME_ORIGIN = 'Santa Clara, CA';
@@ -2060,6 +2067,129 @@
         url: 'https://sanfranciscobayferry.com/'
       },
 
+      {
+        id: 'napa-calistoga',
+        tab: 'getaways', subcat: 'wine-woods', subcatLabel: 'Wine Country & Hot Springs',
+        title: 'Napa Valley, Oxbow Market & Calistoga Hot Springs',
+        city: 'Napa / Calistoga', address: '610 1st St, Napa & Lincoln Ave, Calistoga, CA',
+        driveMins: 105, parkingEase: 'easy', transitFriendly: false,
+        parkingNote: 'Free lot at Oxbow Public Market (Napa) and easy street parking along Lincoln Ave in Calistoga.',
+        transitNote: '1h 45m drive north via I-680 → CA-29 (use Silverado Trail to dodge Hwy 29 traffic!).',
+        crowd: 'moderate', costTier: 'paid', costText: 'Free walking & Oxbow · $10 Bothe-Napa SP · Tastings/spas extra',
+        hours: 'Oxbow Daily 7:30 AM – 9 PM · Calistoga spas vary', duration: '1–2 day weekend escape',
+        bestSeason: 'Feb–Apr (mustard blooms & quiet wineries!) & Oct–Nov (golden vineyards)',
+        mudStatus: 'rain-safe', mudNote: 'Rain-Safe! Paved town strolls, indoor market & thermal mineral pools work in any weather.',
+        desc: 'Skip the crowded central valley strip and pair Napa’s artisan Oxbow Public Market with laid-back Calistoga at the quiet northern tip—famous for natural geothermal mineral pools, mud baths, and redwood trails at Bothe-Napa Valley State Park.',
+        tip: 'Drive up the scenic Silverado Trail instead of Hwy 29, and book a geothermal pool day pass in Calistoga for an ultra-relaxing 2-person afternoon.',
+        dining: [
+          { name: "Gott's Roadside (Oxbow Market, Napa)", note: 'Classic wine-country burger stand with ahi tuna burgers, garlic fries & shakes on a sunny patio.' },
+          { name: "Buster's Original Southern BBQ (Calistoga)", note: 'Beloved local smokehouse serving slow-cooked tri-tip & ribs right off Foothill Blvd since 1965.' },
+          { name: 'Fleetwood Calistoga', note: 'Wood-fired pizzas, seasonal plates & craft cocktails in a stylish retro-modern dining room.' }
+        ],
+        url: 'https://visitcalistoga.com/'
+      },
+      {
+        id: 'bodega-sea-ranch',
+        tab: 'getaways', subcat: 'ocean-town', subcatLabel: 'Wild North Coast Escape',
+        title: 'Bodega Bay, Jenner & The Sea Ranch Bluffs',
+        city: 'Sonoma North Coast', address: 'Hwy 1, Bodega Bay to The Sea Ranch, CA',
+        driveMins: 140, parkingEase: 'easy', transitFriendly: false,
+        parkingNote: 'Free clearly marked trailhead lots along the west side of Hwy 1 for Sea Ranch public access trails & Jenner Headlands.',
+        transitNote: '2h 20m scenic coastal drive via US-101 → Bodega Hwy → Hwy 1 north.',
+        crowd: 'very-quiet', costTier: 'under-20', costText: 'Free coastal bluff trails · $8 Gualala Point RP · Lodging optional',
+        hours: 'Coastal trails daily 7 AM – sunset', duration: '1–2 night weekend escape',
+        bestSeason: 'Year-round (Winter/Spring: migrating gray whales & green cliffs; Fall: clearest sunny skies)',
+        mudStatus: 'rain-safe', mudNote: 'Wind-swept coastal bluff paths drain well; bring windproof layers year-round.',
+        desc: 'One of California’s quietest dramatic coastlines: start with fresh crab chowder in Bodega Bay, stop at the sculptural Sea Ranch Chapel, and hike miles of windswept cypress headlands along the Bluff Top Trail and Shell Beach.',
+        tip: 'Sonoma County Regional Parks manages 6 free public access trails through The Sea Ranch (note: Walk-On Beach and Stengel staircases are closed, so use Shell Beach, Pebble Beach, Black Point, or Bluff Top from Gualala Point!).',
+        dining: [
+          { name: 'Spud Point Crab Company (Bodega Bay)', note: 'Iconic harbor shack serving legendary clam chowder & fresh Dungeness crab sandwiches.' },
+          { name: 'The Sea Ranch Lodge Cafe', note: 'Mid-century coastal landmark with sweeping ocean bluff views, coffee & seasonal California fare.' }
+        ],
+        url: 'https://parks.sonomacounty.gov/visit/find-a-park/sea-ranch-coastal-access-trails'
+      },
+      {
+        id: 'cambria-hearst',
+        tab: 'getaways', subcat: 'ocean-town', subcatLabel: 'Central Coast Weekend',
+        title: 'Cambria Pines, Moonstone Beach & Hearst Castle',
+        city: 'Cambria / San Simeon', address: '750 Hearst Castle Rd, San Simeon & Moonstone Beach Dr, Cambria, CA',
+        driveMins: 185, parkingEase: 'easy', transitFriendly: false,
+        parkingNote: 'Large free lot at Hearst Castle Visitor Center (shuttle bus takes you up the hill) and free turnouts along Moonstone Beach.',
+        transitNote: '3h 5m scenic drive south via US-101 → CA-46 West through Paso Robles wine hills.',
+        crowd: 'low', costTier: 'paid', costText: 'Hearst Castle tour $35/adult · Moonstone Beach & Elephant Seals Free',
+        hours: 'Visitor Center daily 8 AM – 5 PM (tours ~9 AM+; closed Thanksgiving/Christmas/New Year)', duration: '2-day weekend getaway',
+        bestSeason: 'Year-round (Dec–Mar: thousands of elephant seals at Piedras Blancas; Spring: green hills & wildflowers)',
+        mudStatus: 'rain-safe', mudNote: 'Rain-Safe! Wooden Moonstone Beach boardwalk & indoor castle tours work even on rainy weekends.',
+        desc: 'Pair a fairytale pine-shaded beach village with Julia Morgan’s opulent hilltop Hearst Castle and the free Piedras Blancas Elephant Seal Rookery just 10 minutes north along Highway 1.',
+        tip: 'Reserve Hearst Castle’s Grand Rooms Tour up to 60 days ahead on ReserveCalifornia.com and arrive 25 minutes early; walk the Moonstone Beach boardwalk at sunset afterward.',
+        dining: [
+          { name: "Robin's Restaurant (Cambria)", note: 'Cozy restored adobe with an enchanting garden patio and global farmers’-market comfort food.' },
+          { name: "Linn's Easy as Pie Cafe (Cambria)", note: 'Famous Central Coast olallieberry pies, pastries & hearty weekend brunch.' }
+        ],
+        url: 'https://hearstcastle.org/'
+      },
+      {
+        id: 'morro-bay-slo',
+        tab: 'getaways', subcat: 'ocean-town', subcatLabel: 'Central Coast & State Park',
+        title: 'Morro Bay, Montaña de Oro & San Luis Obispo',
+        city: 'Morro Bay / SLO', address: '3550 Pecho Valley Rd, Los Osos & Downtown San Luis Obispo, CA',
+        driveMins: 185, parkingEase: 'easy', transitFriendly: false,
+        parkingNote: 'Free parking at Montaña de Oro State Park (Spooner’s Cove) and easy downtown garages in SLO.',
+        transitNote: '3h 5m smooth drive south down US-101 (also reachable via Amtrak Coast Starlight from San Jose!).',
+        crowd: 'low', costTier: 'under-20', costText: 'Free State Park & Morro Rock · Kayak rental ~$25–$40',
+        hours: 'Montaña de Oro daily 6 AM – 10 PM · SLO shops/dining daily', duration: '2-day weekend getaway',
+        bestSeason: 'Year-round (Feb–May: golden poppies & wildflowers carpet Montaña de Oro’s ocean cliffs!)',
+        mudStatus: 'rain-safe', mudNote: 'Sandy coastal Bluff Trail at Montaña de Oro drains rapidly after rain.',
+        desc: 'Kayak past wild sea otters under iconic Morro Rock, walk the completely free, jaw-dropping 3.4-mile ocean Bluff Trail at Montaña de Oro State Park, and spend the evening strolling charming downtown San Luis Obispo.',
+        tip: 'Montaña de Oro State Park is one of California’s best-kept secrets—go at golden hour for Big Sur–level sea cliffs with a fraction of the crowds.',
+        dining: [
+          { name: 'Firestone Grill (Downtown SLO)', note: 'Central Coast legend for oak-grilled Santa Maria tri-tip sandwiches & seasoned fries.' },
+          { name: 'The Galley Seafood Grill & Bar (Morro Bay)', note: 'Waterfront dining with sunset views of Morro Rock and locally caught seafood.' }
+        ],
+        url: 'https://www.parks.ca.gov/?page_id=592'
+      },
+      {
+        id: 'yosemite-valley',
+        tab: 'getaways', subcat: 'parks', subcatLabel: 'National Park Overnight',
+        title: 'Yosemite National Park: Valley Waterfalls & Tunnel View',
+        city: 'Yosemite National Park', address: 'Yosemite Valley, CA 95389',
+        driveMins: 205, parkingEase: 'early', transitFriendly: false,
+        parkingNote: 'No timed-entry vehicle reservation required in 2026! Still arrive before 8:30 AM on warm weekends so Valley lots don’t fill.',
+        transitNote: '3h 25m drive east via I-580 → I-205 → CA-120 (or CA-140 all-weather route in winter).',
+        crowd: 'moderate', costTier: 'paid', costText: '$35/vehicle (7 days) or $80 America the Beautiful Annual Pass',
+        hours: 'Open 24/7 year-round (check Caltrans/NPS for winter tire chains)', duration: '2–3 day weekend trip',
+        bestSeason: 'Apr–Jun (thundering peak waterfalls!) & Nov–Mar (serene snow-dusted cliffs & zero crowds)',
+        mudStatus: 'rain-safe', mudNote: 'Paved Valley Loop, Lower Yosemite Fall & Mirror Lake paths are accessible year-round; carry chains in winter.',
+        desc: 'Granite giants El Capitan and Half Dome, roaring spring waterfalls, peaceful meadow strolls, and unforgettable Tunnel View sunrises—now back to walk-up entry with no peak-hours vehicle reservation required in 2026.',
+        tip: 'Stay in Groveland, El Portal, or Mariposa and drive into the Valley before 8 AM; rent bikes on the Valley floor so you park once and glide between waterfalls effortlessly.',
+        dining: [
+          { name: 'The Ahwahnee Bar & Dining Room (Yosemite Valley)', note: 'Historic grand granite lodge—great for fireside drinks or a special-occasion dinner (reserve ahead).' },
+          { name: 'Curry Village Pizza Deck', note: 'Casual outdoor wood-fired pizza right beneath Glacier Point’s towering cliffs.' },
+          { name: 'Iron Door Saloon (Groveland)', note: 'California’s oldest continually operating saloon (1852) right along the Hwy 120 gateway.' }
+        ],
+        url: 'https://www.nps.gov/yose/planyourvisit/index.htm'
+      },
+      {
+        id: 'lake-tahoe-west',
+        tab: 'getaways', subcat: 'parks', subcatLabel: 'Alpine Lake Weekend',
+        title: 'Lake Tahoe West Shore: Emerald Bay & Tahoe City',
+        city: 'Lake Tahoe (West/North Shore)', address: 'Hwy 89, Emerald Bay to Tahoe City, CA',
+        driveMins: 225, parkingEase: 'early', transitFriendly: false,
+        parkingNote: 'Emerald Bay Vikingsholm lot is $10/day ($3/hr)—arrive before 9 AM or after 3 PM in summer (or ride the summer shuttle).',
+        transitNote: '3h 45m drive northeast via I-680 → I-80 → CA-89 south into Tahoe City (check winter chain controls).',
+        crowd: 'moderate', costTier: 'paid', costText: 'Overlooks free · $10 Emerald Bay / D.L. Bliss State Park parking',
+        hours: 'State Parks sunrise–sunset year-round (Vikingsholm castle tours late May – Sep 30)', duration: '2–3 day weekend trip',
+        bestSeason: 'May–Jun & Sep–Oct (crystal-clear turquoise water, warm days & way lighter crowds) or Jan–Mar for snow',
+        mudStatus: 'rain-safe', mudNote: 'Granite Rubicon Trail & paved Truckee River / West Shore bike paths drain cleanly; Hwy 89 at Emerald Bay can close in heavy winter storms.',
+        desc: 'Lake Tahoe’s calmer, pine-draped West Shore: gaze over turquoise Emerald Bay, hike the cliffside Rubicon Trail to D.L. Bliss State Park, and cruise Tahoe City’s scenic lakeside promenade and Truckee River path.',
+        tip: 'Skip congested South Lake casinos and base around Tahoe City, Homewood, or Tahoma for quiet pine beaches, easy morning drives to Emerald Bay, and cozy lakefront dining.',
+        dining: [
+          { name: 'Fire Sign Cafe (West Shore / Tahoe City)', note: 'Beloved cozy pine-woods breakfast & brunch staple—worth getting there early.' },
+          { name: "Jake's On The Lake (Tahoe City)", note: 'Mountain-aloha waterfront restaurant right on Boatworks Marina with huge lake views.' }
+        ],
+        url: 'https://www.parks.ca.gov/?page_id=506'
+      },
+
       // ==================== TAB 3: SHOWS, BALLET, SYMPHONY & MUSIC (10) ====================
       {
         id: 'broadway-sj',
@@ -3371,7 +3501,38 @@
     function matchesDrive(item) {
       if (state.driveFilter === 'all') return true;
       if (state.driveFilter === 'transit') return !!item.transitFriendly;
+      if (state.driveFilter === 'roadtrip') return item.driveMins >= 90;
       return item.driveMins <= Number(state.driveFilter);
+    }
+
+    function driveFilterLabel(val) {
+      const map = { '25': '≤ 25 min', '45': '≤ 45 min', '60': '≤ 1 hr', '120': '≤ 2 hrs', 'roadtrip': 'Road Trips (1.5+ hrs)', 'transit': 'Easy Transit' };
+      return map[val] || val;
+    }
+
+    function countActiveExtraFilters() {
+      let n = 0;
+      if (state.parking !== 'all') n++;
+      if (state.sortBy !== 'drive-asc') n++;
+      if (state.activeTab === 'hikes') {
+        if (state.difficulty !== 'all') n++;
+        if (state.length !== 'all') n++;
+        if (state.reservation !== 'all') n++;
+        if (state.season !== 'all') n++;
+        if (state.mud !== 'all') n++;
+      } else {
+        if (state.cost !== 'all') n++;
+        if (state.activeTab === 'fun' && state.party !== 'all') n++;
+      }
+      return n;
+    }
+
+    function updateFilterBadge() {
+      const badge = byId('active-filter-badge');
+      if (!badge) return;
+      const n = countActiveExtraFilters();
+      badge.textContent = String(n);
+      badge.classList.toggle('hidden', n === 0);
     }
 
     function showToast(msg) {
@@ -3395,8 +3556,8 @@
       document.querySelectorAll('.drive-btn').forEach(btn => {
         const active = btn.dataset.drive === state.driveFilter;
         btn.className = active
-          ? 'drive-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer shrink-0'
-          : 'drive-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer shrink-0';
+          ? 'drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer'
+          : 'drive-btn text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]/50 transition cursor-pointer';
       });
     }
 
@@ -3412,6 +3573,21 @@
       const b = BUCKETS.find(x => x.id === bucketId);
       showToast(`Saved "${item.title}" → ${b.label}`);
       renderCurrentTab();
+    }
+
+    function toggleCardSave(item) {
+      const existing = state.saved.filter(s => s.itemId === item.id);
+      if (existing.length) {
+        state.saved = state.saved.filter(s => s.itemId !== item.id);
+        persistSaved();
+        showToast(`Removed "${item.title}" from My Plan`);
+        renderCurrentTab();
+        return;
+      }
+      const defaultBucket = (item.seasonTags && item.seasonTags.includes('poppies') && !item.seasonTags.includes('year-round'))
+        ? 'spring'
+        : (item.tab === 'shows' || item.tab === 'getaways' ? 'bucket' : 'jan-2027');
+      addSaved(defaultBucket, item.id);
     }
 
     function renderExtraFilters() {
@@ -3566,8 +3742,8 @@
         const active = state.subcat === d.id;
         const btn = document.createElement('button');
         btn.className = active
-          ? 'text-xs font-medium px-3 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0'
-          : 'text-xs font-medium px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0';
+          ? 'text-xs font-medium px-3 py-1 rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition'
+          : 'text-xs font-medium px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]/50 cursor-pointer transition';
         btn.textContent = `${d.label} (${count})`;
         btn.addEventListener('click', () => { state.subcat = d.id; renderBrowse(); });
         bar.appendChild(btn);
@@ -3649,10 +3825,15 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
-          <button class="btn-details text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
-            ${item.tab === 'hikes' ? 'Trail Stats, Reservations &amp; Food →' : 'Directions, Hours &amp; Food →'}
-          </button>
-          <button class="btn-quick-save text-xs font-medium px-2.5 py-1 rounded-md border ${isSaved ? 'badge-safe' : 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-[var(--foreground)]'} cursor-pointer">
+          <div class="flex items-center gap-3 min-w-0">
+            <button class="btn-details text-xs font-medium text-[var(--link)] hover:underline cursor-pointer truncate">
+              ${item.tab === 'hikes' ? 'Trail Stats &amp; Food →' : 'Guide &amp; Food →'}
+            </button>
+            <a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(HOME_ORIGIN)}&destination=${encodeURIComponent(item.title + ', ' + item.address)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--link)] hover:underline shrink-0">
+              Map ↗
+            </a>
+          </div>
+          <button class="btn-quick-save text-xs font-medium px-2.5 py-1 rounded-md border ${isSaved ? 'badge-safe' : 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-[var(--foreground)]'} cursor-pointer shrink-0 transition" title="${isSaved ? 'Click to remove from My Plan' : 'Save to My Plan'}">
             ${isSaved ? '✓ Saved' : '+ Save'}
           </button>
         </div>
@@ -3661,17 +3842,80 @@
       card.querySelectorAll('.card-open, .btn-details').forEach(el => {
         el.addEventListener('click', () => openModal(item.id));
       });
-      card.querySelector('.btn-quick-save').addEventListener('click', () => {
-        const defaultBucket = (item.seasonTags && item.seasonTags.includes('poppies') && !item.seasonTags.includes('year-round'))
-          ? 'spring'
-          : (item.tab === 'shows' ? 'bucket' : 'jan-2027');
-        addSaved(defaultBucket, item.id);
-      });
+      card.querySelector('.btn-quick-save').addEventListener('click', () => toggleCardSave(item));
       return card;
+    }
+
+    function renderActiveFiltersBar(tabTotalAllDistances, shownCount) {
+      const bar = byId('active-filters-bar');
+      if (!bar) return;
+      const pills = [];
+      if (state.driveFilter !== 'all') {
+        pills.push({ label: `Drive: ${driveFilterLabel(state.driveFilter)}`, clear: () => { state.driveFilter = 'all'; } });
+      }
+      if (state.subcat !== 'all') {
+        const sc = (SUBCATS[state.activeTab] || []).find(s => s.id === state.subcat);
+        pills.push({ label: `Category: ${sc ? sc.label : state.subcat}`, clear: () => { state.subcat = 'all'; } });
+      }
+      if (state.search.trim()) {
+        pills.push({ label: `Search: "${state.search.trim()}"`, clear: () => { state.search = ''; byId('search-input').value = ''; } });
+      }
+      if (state.activeTab === 'hikes') {
+        if (state.difficulty !== 'all') pills.push({ label: `Difficulty: ${state.difficulty}`, clear: () => { state.difficulty = 'all'; } });
+        if (state.length !== 'all') pills.push({ label: `Length: ${state.length}`, clear: () => { state.length = 'all'; } });
+        if (state.reservation !== 'all') pills.push({ label: state.reservation === 'none' ? 'No Reservation' : 'Reservation Needed', clear: () => { state.reservation = 'all'; } });
+        if (state.season !== 'all') pills.push({ label: `Season: ${state.season}`, clear: () => { state.season = 'all'; } });
+        if (state.mud !== 'all') pills.push({ label: state.mud === 'rain-safe' ? 'Rain-Safe' : 'Best When Dry', clear: () => { state.mud = 'all'; } });
+      } else {
+        if (state.cost !== 'all') pills.push({ label: `Budget: ${state.cost}`, clear: () => { state.cost = 'all'; } });
+        if (state.activeTab === 'fun' && state.party !== 'all') pills.push({ label: state.party === '2-ok' ? '2-Person Friendly' : '4+ Friends', clear: () => { state.party = 'all'; } });
+      }
+      if (state.parking !== 'all') pills.push({ label: `Parking: ${state.parking}`, clear: () => { state.parking = 'all'; } });
+
+      const hiddenByDrive = state.driveFilter !== 'all'
+        ? tabTotalAllDistances - ITEMS.filter(i => i.tab === state.activeTab && matchesDrive(i)).length
+        : 0;
+
+      bar.innerHTML = '';
+      if (!pills.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+
+      pills.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'text-xs font-medium px-2.5 py-1 rounded-full border tip-box text-[var(--primary)] hover:opacity-80 cursor-pointer';
+        btn.textContent = `${p.label} ×`;
+        btn.addEventListener('click', () => {
+          p.clear();
+          renderExtraFilters();
+          renderCurrentTab();
+        });
+        bar.appendChild(btn);
+      });
+
+      if (hiddenByDrive > 0 && state.activeTab === 'getaways') {
+        const showBtn = document.createElement('button');
+        showBtn.className = 'text-xs font-medium px-2.5 py-1 rounded-full border badge-mud hover:opacity-85 cursor-pointer';
+        showBtn.textContent = `${hiddenByDrive} longer getaway${hiddenByDrive === 1 ? '' : 's'} hidden by drive filter → Show All Distances`;
+        showBtn.addEventListener('click', () => {
+          state.driveFilter = 'all';
+          renderCurrentTab();
+        });
+        bar.appendChild(showBtn);
+      }
+
+      const clearAll = document.createElement('button');
+      clearAll.className = 'text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline px-1 cursor-pointer';
+      clearAll.textContent = 'Clear all';
+      clearAll.addEventListener('click', () => byId('btn-reset').click());
+      bar.appendChild(clearAll);
     }
 
     function renderBrowse() {
       renderSubcatChips();
+      updateFilterBadge();
       const q = state.search.trim().toLowerCase();
       let filtered = ITEMS.filter(item => {
         if (item.tab !== state.activeTab) return false;
@@ -3734,14 +3978,17 @@
         return a.driveMins - b.driveMins;
       });
 
-      byId('results-count').textContent = `Showing ${filtered.length} spot${filtered.length === 1 ? '' : 's'}`;
+      const tabTotalAll = ITEMS.filter(i => i.tab === state.activeTab).length;
+      renderActiveFiltersBar(tabTotalAll, filtered.length);
+      byId('results-count').textContent = `Showing ${filtered.length} of ${tabTotalAll} spot${tabTotalAll === 1 ? '' : 's'}`;
       const grid = byId('cards-grid');
       grid.innerHTML = '';
       if (!filtered.length) {
         grid.innerHTML = `
           <div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-2">
             <div class="text-sm font-medium text-[var(--foreground)]">No spots match those exact filters.</div>
-            <div class="text-xs text-[var(--muted-foreground)]">Try widening the Drive Time bar in the header or clicking Reset.</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Try widening the Drive Time filter or clearing filters below.</div>
+            <button onclick="document.getElementById('btn-reset').click()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Show All Spots in This Tab</button>
           </div>
         `;
         return;
@@ -3988,8 +4235,8 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
         btn.className = active
-          ? 'tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 border-[var(--primary)] text-[var(--primary)] bg-[var(--card)] transition cursor-pointer'
-          : 'tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer';
+          ? 'tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm transition cursor-pointer'
+          : 'tab-btn text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]/50 transition cursor-pointer';
       });
       const isPlan = tab === 'plan';
       byId('controls-panel').classList.toggle('hidden', isPlan);
@@ -4145,9 +4392,17 @@
         renderBrowse();
       });
 
-      byId('btn-mobile-filters').addEventListener('click', () => {
+      byId('btn-toggle-filters').addEventListener('click', () => {
         byId('extra-filters').classList.toggle('hidden');
       });
+
+      const btnTop = byId('btn-top');
+      if (btnTop) {
+        window.addEventListener('scroll', () => {
+          btnTop.classList.toggle('hidden', window.scrollY < 450);
+        }, { passive: true });
+        btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
 
       byId('btn-reset').addEventListener('click', () => {
         state.search = '';
